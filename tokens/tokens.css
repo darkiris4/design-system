@@ -1,0 +1,110 @@
+/* Design tokens. Dark is the default; light follows data-theme="light". */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #111214;
+  --surface: #17191c;
+  --raised: #1f2226;
+  --line: #2c2f34;
+  --control-line: #6b7079;
+
+  /* Text */
+  --text: #f2f3f5;
+  --text-muted: #a0a5ad;
+
+  /* Interaction */
+  --accent: #4da3ff;
+  --accent-solid: #0066cc;
+  --on-accent: #ffffff;
+  --selected: rgba(77, 163, 255, 0.14);
+
+  /* Health */
+  --ok: #3ecf6e;
+  --warn: #f5a524;
+  --fault: #ff6b61;
+  --idle: #a0a5ad;
+
+  /* Data series, assigned in this order */
+  --series-1: #3987e5;
+  --series-2: #d55181;
+  --series-3: #c98500;
+  --series-4: #9085e9;
+
+  /* Type */
+  --font: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --size-small: 12px;
+  --size-body: 13px;
+  --size-title: 17px;
+  --size-heading: 24px;
+  --size-figure: 34px;
+
+  /* Density */
+  --row: 28px;
+  --control: 32px;
+
+  /* Shape */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Layout */
+  --rail: 52px;
+  --filters: 220px;
+  --panel: 320px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --raised: #ececf0;
+  --line: #dcdce1;
+  --control-line: #80808a;
+  --text: #1d1d1f;
+  --text-muted: #5f5f66;
+  --accent: #0066cc;
+  --selected: rgba(0, 102, 204, 0.10);
+  --ok: #1a7f37;
+  --warn: #8a4b00;
+  --fault: #c4271d;
+  --idle: #5f5f66;
+  --series-1: #2a78d6;
+  --series-2: #c2457a;
+  --series-3: #a86a00;
+  --series-4: #6250d6;
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --size-small: 13px;
+    --size-body: 15px;
+    --row: 44px;
+    --control: 44px;
+  }
+}

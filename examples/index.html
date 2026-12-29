@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system sample</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--size-body)/1.45 var(--font); }
+h1, h2 { margin: 0; font-weight: 600; }
+h1 { font-size: var(--size-title); }
+h2 { font-size: var(--size-body); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { font: inherit; color: inherit; }
+button { min-height: var(--control); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: var(--raised); cursor: pointer; white-space: nowrap; }
+button.primary { background: var(--accent-solid); color: var(--on-accent); }
+button.danger { color: var(--fault); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.app { display: grid; grid-template-columns: var(--rail) var(--filters) minmax(0, 1fr); min-height: 100vh; }
+.app.with-panel { grid-template-columns: var(--rail) var(--filters) minmax(0, 1fr) var(--panel); }
+.rail { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3) 0; border-right: 1px solid var(--line); background: var(--surface); }
+.rail a, .rail button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: var(--radius-control); background: none; color: var(--text-muted); }
+.rail [aria-current] { background: var(--selected); color: var(--accent); }
+.rail .tip { position: absolute; left: 46px; z-index: 2; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--raised); color: var(--text); box-shadow: var(--shadow-float); white-space: nowrap; visibility: hidden; }
+.rail a:hover .tip, .rail a:focus-visible .tip, .rail button:hover .tip, .rail button:focus-visible .tip { visibility: visible; }
+.rail .bottom { margin-top: auto; }
+
+.filters { border-right: 1px solid var(--line); background: var(--surface); }
+.filters details { padding: var(--space-1) var(--space-3) var(--space-2); border-bottom: 1px solid var(--line); }
+.filters summary { display: flex; justify-content: space-between; align-items: center; min-height: var(--row); font-weight: 600; cursor: pointer; list-style: none; }
+.filters summary::-webkit-details-marker { display: none; }
+.filters summary::after { content: ""; width: 6px; height: 6px; border: solid var(--text-muted); border-width: 1.5px 1.5px 0 0; transform: rotate(135deg); }
+.filters details[open] summary::after { transform: rotate(-45deg); }
+.filters label { display: flex; align-items: center; gap: var(--space-2); min-height: var(--row); }
+.filters label input { margin: 0; }
+button.link { padding: 0 var(--space-3); background: none; color: var(--accent); text-align: left; }
+.filters > button.link { margin-top: var(--space-1); }
+input[type="search"] { height: var(--control); padding: 0 var(--space-3); border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--bg); }
+.card.list-card { padding: 0; overflow: hidden; }
+.list-card input[type="search"] { width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.list-card input[type="search"]:focus-visible { outline-offset: -2px; }
+.options { max-height: calc(5 * var(--row)); overflow-y: auto; padding: 0 var(--space-3); }
+.list-card button.link { width: 100%; border-top: 1px solid var(--line); border-radius: 0; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.card.table-card { padding: 0; margin-top: var(--space-2); overflow: hidden; }
+
+main { padding: 0 var(--space-2) var(--space-4); min-width: 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: calc(var(--control) + 2 * var(--space-2)); }
+header h1 { margin-right: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-2); margin-bottom: var(--space-2); }
+.card { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.figure { font-size: var(--size-figure); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.figure small { font-size: var(--size-body); font-weight: 400; color: var(--text-muted); }
+.muted { color: var(--text-muted); }
+.video { aspect-ratio: 16 / 9; display: grid; place-items: center; margin-top: var(--space-2); border-radius: var(--radius-control); background: #000; color: #a0a5ad; }
+
+.chart-head { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.chart-head h2 { margin-right: auto; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 12px; height: 2px; }
+.plot { position: relative; margin-top: var(--space-2); }
+.plot svg { display: block; width: 100%; height: 130px; }
+.cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--control-line); display: none; }
+.readout { position: absolute; top: 4px; z-index: 1; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--raised); box-shadow: var(--shadow-float); white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
+.scale { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--size-small); }
+
+.table { overflow-x: auto; }
+tbody tr:last-child td { border-bottom: 0; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th, td { height: var(--row); padding: 0 var(--space-3); border-bottom: 1px solid var(--line); text-align: left; }
+th { font-weight: 600; }
+.num { text-align: right; }
+.mono { font-family: var(--mono); font-size: var(--size-small); }
+tr[aria-selected="true"] { background: var(--selected); }
+tbody tr:hover { background: var(--raised); }
+
+.status { display: inline-flex; align-items: center; gap: 6px; }
+.status i { width: 8px; height: 8px; background: currentColor; }
+.ok { color: var(--ok); } .ok i { border-radius: 50%; }
+.warn { color: var(--warn); } .warn i { clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 10px; height: 9px; }
+.fault { color: var(--fault); }
+.idle { color: var(--idle); } .idle i { border: 2px solid currentColor; border-radius: 50%; background: none; }
+
+aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); background: var(--surface); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+.panel dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0; }
+.panel dt { color: var(--text-muted); }
+.panel dd { margin: 0; text-align: right; }
+.actions { display: flex; gap: var(--space-2); }
+[hidden] { display: none !important; }
+.rail .menu, #show-filters { display: none; }
+
+@media (max-width: 1100px) {
+  .app, .app.with-panel { grid-template-columns: var(--rail) minmax(0, 1fr); }
+  .filters { display: none; }
+  aside.panel { grid-column: 2; border-left: 0; border-top: 1px solid var(--line); }
+  #show-filters { display: inline-block; }
+  .app.show-filters .filters { display: block; grid-column: 2; padding-right: var(--space-2); }
+  .app.show-filters main { grid-column: 2; }
+}
+@media (pointer: coarse) {
+  .rail a, .rail button { width: var(--control); height: var(--control); }
+  .rail .menu { display: grid; }
+  .rail .tip { display: none; }
+  .app.menu-open { --rail: 200px; }
+  .app.menu-open .rail { align-items: stretch; padding-inline: var(--space-2); }
+  .app.menu-open .rail a, .app.menu-open .rail button { display: flex; align-items: center; gap: var(--space-3); width: auto; padding: 0 var(--space-3); }
+  .app.menu-open .rail .tip { display: block; position: static; visibility: visible; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="app with-panel" id="app">
+  <nav class="rail" aria-label="Main">
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tip" aria-hidden="true">Menu</span></button>
+    <a href="#" aria-current="page" aria-label="Dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="tip" aria-hidden="true">Dashboard</span></a>
+    <a href="#" aria-label="Devices"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg><span class="tip" aria-hidden="true">Devices</span></a>
+    <a href="#" aria-label="Activity"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="tip" aria-hidden="true">Activity</span></a>
+    <a href="#" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="tip" aria-hidden="true">Settings</span></a>
+    <button class="bottom" id="theme" aria-label="Switch theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><span class="tip" aria-hidden="true">Switch theme</span></button>
+  </nav>
+
+  <form class="filters">
+    <details open><summary>Status</summary>
+        <label><input type="checkbox"> Healthy</label>
+        <label><input type="checkbox"> Warning</label>
+        <label><input type="checkbox"> Fault</label>
+        <label><input type="checkbox"> Idle</label>
+    </details>
+    <details open><summary>Connection</summary>
+        <label><input type="checkbox"> Wired</label>
+        <label><input type="checkbox"> Wireless</label>
+    </details>
+    <details open><summary>Locations</summary>
+      <div class="card list-card">
+        <input type="search" id="find-location" aria-label="Search locations" placeholder="Search">
+        <div class="options" id="locations">
+            <label><input type="checkbox"> Attic</label>
+            <label><input type="checkbox"> Garage</label>
+            <label><input type="checkbox"> Garden</label>
+            <label><input type="checkbox"> Hallway</label>
+            <label><input type="checkbox"> Kitchen</label>
+            <label><input type="checkbox"> Office</label>
+            <label><input type="checkbox"> Porch</label>
+            <label><input type="checkbox"> Workshop</label>
+        </div>
+        <button type="button" class="link" id="select-all">Select all</button>
+      </div>
+    </details>
+    <button type="reset" class="link">Clear filters</button>
+  </form>
+
+  <main>
+    <header><h1>Devices</h1><button id="show-filters" aria-expanded="false">Filters</button><button>Refresh</button><button class="primary">Add device</button></header>
+
+    <div class="cards">
+      <section class="card"><h2>Healthy</h2><div class="figure">3 <small>of 6</small></div></section>
+      <section class="card"><h2>Needs attention</h2><div class="figure">2</div><div class="muted">1 fault, 1 warning</div></section>
+    </div>
+
+    <section class="card">
+      <div class="chart-head"><h2>Traffic, last hour (Mbit/s)</h2>
+        <span class="key"><i style="background: var(--series-1)"></i>Download</span>
+        <span class="key"><i style="background: var(--series-2)"></i>Upload</span></div>
+      <div class="plot" id="plot">
+        <svg viewBox="0 0 120 50" preserveAspectRatio="none" role="img" aria-label="Download and upload over the last hour">
+          <defs>
+            <linearGradient id="fill-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--series-1); stop-opacity: 0.3"/><stop offset="1" style="stop-color: var(--series-1); stop-opacity: 0.02"/></linearGradient>
+            <linearGradient id="fill-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--series-2); stop-opacity: 0.3"/><stop offset="1" style="stop-color: var(--series-2); stop-opacity: 0.02"/></linearGradient>
+          </defs>
+          <path d="M0 0.5H120M0 25H120M0 49.5H120" style="stroke: var(--line); fill: none" vector-effect="non-scaling-stroke"/>
+          <path id="down-fill" style="fill: url(#fill-1)"/>
+          <path id="down" style="stroke: var(--series-1); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round" vector-effect="non-scaling-stroke"/>
+          <path id="up-fill" style="fill: url(#fill-2)"/>
+          <path id="up" style="stroke: var(--series-2); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="cursor" id="cursor"></div><div class="readout" id="readout"></div>
+      </div>
+      <div class="scale"><span>60 min ago</span><span>0 to 50 Mbit/s</span><span>now</span></div>
+    </section>
+
+    <section class="card table-card">
+      <div class="card-head"><h2>All devices</h2><input type="search" id="find-device" aria-label="Search devices" placeholder="Search"></div>
+      <div class="table">
+      <table>
+        <thead><tr><th>Name</th><th>Status</th><th>Location</th><th>Address</th><th class="num">Down</th><th class="num">Up</th><th class="num">Uptime</th></tr></thead>
+        <tbody>
+          <tr aria-selected="true"><td data-model="Outdoor camera"><a href="#">Front camera</a></td><td><span class="status ok"><i></i>Healthy</span></td><td>Garden</td><td class="mono">192.0.2.11</td><td class="num">0.2 Mbit/s</td><td class="num">4.1 Mbit/s</td><td class="num">12 d</td></tr>
+          <tr><td data-model="Tower server"><a href="#">Media server</a></td><td><span class="status ok"><i></i>Healthy</span></td><td>Office</td><td class="mono">192.0.2.20</td><td class="num">18.4 Mbit/s</td><td class="num">2.0 Mbit/s</td><td class="num">31 d</td></tr>
+          <tr><td data-model="Desktop"><a href="#">Bench computer</a></td><td><span class="status warn"><i></i>Warning</span></td><td>Workshop</td><td class="mono">192.0.2.34</td><td class="num">1.1 Mbit/s</td><td class="num">0.3 Mbit/s</td><td class="num">2 d</td></tr>
+          <tr><td data-model="Storage server"><a href="#">Backup box</a></td><td><span class="status fault"><i></i>Fault</span></td><td>Office</td><td class="mono">192.0.2.41</td><td class="num">0 Mbit/s</td><td class="num">0 Mbit/s</td><td class="num">0 min</td></tr>
+          <tr><td data-model="Printer"><a href="#">Label printer</a></td><td><span class="status idle"><i></i>Idle</span></td><td>Workshop</td><td class="mono">192.0.2.52</td><td class="num">0 Mbit/s</td><td class="num">0 Mbit/s</td><td class="num">5 h</td></tr>
+          <tr><td data-model="Tablet"><a href="#">Desk tablet</a></td><td><span class="status ok"><i></i>Healthy</span></td><td>Office</td><td class="mono">192.0.2.63</td><td class="num">3.7 Mbit/s</td><td class="num">0.4 Mbit/s</td><td class="num">8 h</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Device detail">
+    <div class="panel-head"><h1>Front camera</h1><button id="close" aria-label="Close detail">✕</button></div>
+    <span class="status ok"><i></i>Healthy</span>
+    <div class="video">16:9 video</div>
+    <dl>
+      <dt>Location</dt><dd>Garden</dd>
+      <dt>Address</dt><dd class="mono">192.0.2.11</dd>
+      <dt>Model</dt><dd>Outdoor camera</dd>
+      <dt>Uptime</dt><dd>12 d</dd>
+    </dl>
+    <div class="actions"><button>Restart</button><button class="danger">Remove</button></div>
+  </aside>
+</div>
+<script>
+const root = document.documentElement;
+document.getElementById('theme').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? '' : 'light';
+};
+if (location.hash === '#light') root.dataset.theme = 'light';
+
+const app = document.getElementById('app');
+const panel = document.getElementById('panel');
+const showPanel = (open) => {
+  panel.hidden = !open;
+  app.classList.toggle('with-panel', open);
+};
+document.getElementById('close').onclick = () => showPanel(false);
+
+document.querySelectorAll('tbody tr').forEach((row) => {
+  row.querySelector('a').onclick = (event) => {
+    event.preventDefault();
+    const cells = row.cells;
+    document.querySelector('tbody tr[aria-selected]')?.removeAttribute('aria-selected');
+    row.setAttribute('aria-selected', 'true');
+    panel.querySelector('h1').textContent = cells[0].textContent;
+    panel.querySelector('.status').outerHTML = cells[1].innerHTML;
+    const values = panel.querySelectorAll('dd');
+    values[0].textContent = cells[2].textContent;
+    values[1].textContent = cells[3].textContent;
+    values[2].textContent = cells[0].dataset.model;
+    values[3].textContent = cells[6].textContent;
+    panel.querySelector('.video').hidden = cells[0].dataset.model !== 'Outdoor camera';
+    showPanel(true);
+  };
+});
+
+const search = (input, items) => {
+  const field = document.getElementById(input);
+  field.oninput = () => {
+    const term = field.value.trim().toLowerCase();
+    document.querySelectorAll(items).forEach((item) => {
+      item.hidden = !item.textContent.toLowerCase().includes(term);
+    });
+  };
+};
+search('find-location', '#locations label');
+search('find-device', 'tbody tr');
+document.getElementById('select-all').onclick = () => {
+  document.querySelectorAll('#locations label:not([hidden]) input').forEach((input) => { input.checked = true; });
+};
+
+const toggle = (button, name) => {
+  document.getElementById(button).onclick = (event) => {
+    event.currentTarget.setAttribute('aria-expanded', app.classList.toggle(name));
+  };
+};
+toggle('menu', 'menu-open');
+toggle('show-filters', 'show-filters');
+
+const down = [12, 14, 13, 18, 31, 22, 17, 16, 19, 24, 41, 28, 20, 18, 17, 21, 25, 23, 19, 18, 22, 26, 24, 23];
+const up = [4, 4, 5, 5, 6, 12, 14, 13, 13, 9, 6, 5, 4, 4, 5, 6, 5, 4, 4, 5, 7, 6, 5, 6];
+// Monotone cubic interpolation: rounded, without overshooting the samples.
+const smooth = (values) => {
+  const step = 120 / (values.length - 1);
+  const y = values.map((v) => 50 - v);
+  const slope = y.slice(1).map((v, i) => (v - y[i]) / step);
+  const tangent = y.map((_, i) => {
+    const a = slope[i - 1] ?? slope[i];
+    const b = slope[i] ?? a;
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+  });
+  return y.slice(1).reduce((d, v, i) => {
+    const x = i * step;
+    return `${d}C${x + step / 3} ${y[i] + (tangent[i] * step) / 3} ${x + (2 * step) / 3} ${v - (tangent[i + 1] * step) / 3} ${x + step} ${v}`;
+  }, `M0 ${y[0]}`);
+};
+for (const [id, values] of [['down', down], ['up', up]]) {
+  document.getElementById(id).setAttribute('d', smooth(values));
+  document.getElementById(`${id}-fill`).setAttribute('d', `${smooth(values)}V50H0Z`);
+}
+
+const plot = document.getElementById('plot');
+const cursor = document.getElementById('cursor');
+const readout = document.getElementById('readout');
+plot.onpointermove = (event) => {
+  const box = plot.getBoundingClientRect();
+  const i = Math.round(((event.clientX - box.left) / box.width) * (down.length - 1));
+  if (i < 0 || i >= down.length) return;
+  const x = (i / (down.length - 1)) * box.width;
+  cursor.style.display = readout.style.display = 'block';
+  cursor.style.left = `${x}px`;
+  readout.textContent = `Download ${down[i]} · Upload ${up[i]} Mbit/s`;
+  readout.style.left = `${Math.min(x + 8, box.width - readout.offsetWidth)}px`;
+};
+plot.onpointerleave = () => { cursor.style.display = readout.style.display = 'none'; };
+</script>
+</body>
+</html>
