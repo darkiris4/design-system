@@ -51,6 +51,10 @@ Cards are 12 px, controls 8 px. Hairlines separate. Only floating surfaces
 
 ## Layout
 
+- **Top bar** across the full width. Left: a selector for the console's scope
+  (site, host or node) with a status dot. Centre: the product mark. Right:
+  one display menu (theme: dark, light, system; time format: auto, 12, 24;
+  time zone: system, Zulu; language) and the account menu.
 - **Icon rail** on the left. A label appears on hover and on keyboard focus.
   Touch devices get a menu button that opens a labelled list.
 - **Filter column** beside long lists: collapsible checkbox sections, flat,

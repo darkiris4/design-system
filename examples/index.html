@@ -20,7 +20,7 @@ button.danger { color: var(--fault); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.app { display: grid; grid-template-columns: var(--rail) var(--filters) minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: var(--rail) var(--filters) minmax(0, 1fr); min-height: calc(100vh - var(--bar)); }
 .app.with-panel { grid-template-columns: var(--rail) var(--filters) minmax(0, 1fr) var(--panel); }
 .rail { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3) 0; border-right: 1px solid var(--line); background: var(--surface); }
 .rail a, .rail button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: var(--radius-control); background: none; color: var(--text-muted); }
@@ -99,6 +99,33 @@ aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); backg
 .fields { display: grid; gap: var(--space-3); margin-bottom: var(--space-3); }
 .fields label { display: grid; gap: var(--space-1); color: var(--text-muted); }
 .fields input, .fields select { height: var(--control); padding: 0 var(--space-3); border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--bg); color: var(--text); font: inherit; }
+.topbar { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); height: var(--bar); padding: 0 var(--space-3); border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: var(--space-2); font-size: var(--size-title); font-weight: 600; }
+.brand img { width: 28px; height: 28px; }
+.tools { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); }
+.drop { position: relative; justify-self: start; }
+.drop summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control); padding: 0 var(--space-3); border-radius: var(--radius-control); background: var(--raised); cursor: pointer; list-style: none; white-space: nowrap; }
+.drop summary::-webkit-details-marker { display: none; }
+.account summary { padding: 0; background: none; }
+.avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--raised); font-size: var(--size-small); font-weight: 600; }
+.menu-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 4; display: grid; min-width: 180px; max-height: calc(100vh - var(--bar) - 16px); overflow-y: auto; padding: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--raised); box-shadow: var(--shadow-float); }
+.tools .menu-list { left: auto; right: 0; }
+.menu-list button { display: flex; align-items: center; gap: var(--space-2); background: none; text-align: left; }
+.menu-list button:hover { background: var(--selected); }
+.menu-list button[aria-pressed="true"] { color: var(--accent); }
+.who { display: grid; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.who span { color: var(--text-muted); font-size: var(--size-small); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.seg button { min-height: calc(var(--control) - 6px); background: none; }
+.seg button[aria-pressed="true"] { background: var(--accent-solid); color: var(--on-accent); }
+.prefs summary { padding: 0; width: var(--control); justify-content: center; }
+.prefs .menu-list { min-width: 260px; gap: var(--space-3); padding: var(--space-3); }
+.pref { display: grid; gap: var(--space-1); color: var(--text-muted); }
+.pref .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.pref .seg button { display: block; text-align: center; color: var(--text); }
+.pref .seg button[aria-pressed="true"] { background: var(--accent-solid); color: var(--on-accent); }
+.pref select { height: var(--control); padding: 0 var(--space-2); border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--bg); color: var(--text); font: inherit; }
+@media (max-width: 700px) { .brand span { display: none; } }
 [hidden] { display: none !important; }
 .rail .menu, #show-filters { display: none; }
 
@@ -122,6 +149,7 @@ aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); backg
 </style>
 </head>
 <body>
+<div class="topbar"><details class="drop"><summary><span class="status ok"><i></i></span><span id="scope">Home</span></summary><div class="menu-list"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Studio</button></div></details><div class="brand"><span>Sample app</span></div><div class="tools"><details class="drop prefs"><summary aria-label="Display settings" title="Display settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg></summary><div class="menu-list"><div class="pref"><span>Theme</span><span class="seg" role="group" aria-label="Theme"><button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button><button type="button" data-theme-choice="light" aria-pressed="false">Light</button><button type="button" data-theme-choice="system" aria-pressed="false">System</button></span></div><div class="pref"><span>Time format</span><span class="seg" role="group" aria-label="Time format"><button type="button" data-hours="auto" aria-pressed="true">Auto</button><button type="button" data-hours="12" aria-pressed="false">12</button><button type="button" data-hours="24" aria-pressed="false">24</button></span></div><div class="pref"><span>Time zone</span><span class="seg" role="group" aria-label="Time zone"><button type="button" data-zone="system" aria-pressed="false">System</button><button type="button" data-zone="zulu" aria-pressed="true">Zulu</button></span></div><label class="pref"><span>Language</span><select id="lang"><option>Dansk</option><option>Deutsch</option><option>Ελληνικά</option><option selected>English</option><option>Español</option><option>Français</option><option>Italiano</option><option>한국어</option><option>Polski</option><option>Português (Brasil)</option><option>Русский</option><option>Slovenščina</option><option>Türkçe</option><option>Українська</option><option>简体中文</option></select></label></div></details><details class="drop account"><summary aria-label="Account menu"><span class="avatar">A</span></summary><div class="menu-list"><div class="who"><b>Alex</b><span>Admin</span></div><button type="button">Change password</button><button type="button">Sign out</button></div></details></div></div>
 <div class="app with-panel" id="app">
   <nav class="rail" aria-label="Main">
     <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tip" aria-hidden="true">Menu</span></button>
@@ -129,7 +157,6 @@ aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); backg
     <a href="#" aria-label="Devices"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg><span class="tip" aria-hidden="true">Devices</span></a>
     <a href="#" aria-label="Activity"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="tip" aria-hidden="true">Activity</span></a>
     <a href="#" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="tip" aria-hidden="true">Settings</span></a>
-    <button class="bottom" id="theme" aria-label="Switch theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><span class="tip" aria-hidden="true">Switch theme</span></button>
   </nav>
 
   <form class="filters">
@@ -241,11 +268,40 @@ aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); backg
   </aside>
 </div>
 <script>
-const root = document.documentElement;
-document.getElementById('theme').onclick = () => {
-  root.dataset.theme = root.dataset.theme === 'light' ? '' : 'light';
+const themeButtons = document.querySelectorAll('[data-theme-choice]');
+const setTheme = (choice) => {
+  const system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = choice === 'system' ? system : choice;
+  themeButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.themeChoice === choice));
 };
-if (location.hash === '#light') root.dataset.theme = 'light';
+themeButtons.forEach((button) => { button.onclick = () => setTheme(button.dataset.themeChoice); });
+if (location.hash === '#light') setTheme('light');
+
+document.addEventListener('click', (event) => {
+  document.querySelectorAll('details.drop[open]').forEach((menu) => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
+// A fixed instant, so the sample clock changes only with the settings.
+const instant = new Date(Date.UTC(2026, 11, 28, 17, 46, 10));
+const time = { hours: 'auto', zone: 'zulu' };
+const showTime = () => {
+  Object.entries(time).forEach(([key, value]) => {
+    document.querySelectorAll(`[data-${key}]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset[key] === value));
+  });
+  const clock = document.getElementById('clock');
+  if (!clock) return;
+  const format = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+  if (time.hours !== 'auto') format.hourCycle = time.hours === '12' ? 'h12' : 'h23';
+  if (time.zone === 'zulu') format.timeZone = 'UTC';
+  clock.textContent = instant.toLocaleTimeString([], format) + (time.zone === 'zulu' ? ' Zulu' : '');
+};
+['hours', 'zone'].forEach((key) => {
+  document.querySelectorAll(`[data-${key}]`).forEach((button) => {
+    button.onclick = () => { time[key] = button.dataset[key]; showTime(); };
+  });
+});
+showTime();
 
 const app = document.getElementById('app');
 const panel = document.getElementById('panel');
