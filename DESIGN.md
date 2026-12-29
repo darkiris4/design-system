@@ -29,6 +29,9 @@ Dark by default. Light is fully supported and every component is checked in both
 
 All applications share one accent.
 
+One exception: an active recording is marked in the fault colour with the word
+"Recording", as is customary.
+
 ## Type
 
 Inter for the interface, JetBrains Mono for addresses, identifiers and logs.
@@ -54,7 +57,10 @@ Cards are 12 px, controls 8 px. Hairlines separate. Only floating surfaces
   split by hairlines, with a clear action.
 - **Search** sits on a card together with what it searches, so its scope is
   visible. A search box never floats on its own.
-- **Detail panel** from the right, keeping the list in view.
+- **Detail panel** from the right, keeping the list in view. A switcher of
+  three icons at the top moves between parts of the selected object, usually
+  overview, statistics and settings. Labels appear on hover. Destructive
+  actions sit in settings.
 - **Header** with the page title and its actions, one primary action at most.
 
 ## Components

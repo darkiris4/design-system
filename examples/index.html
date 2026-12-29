@@ -91,6 +91,14 @@ aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); backg
 .panel dt { color: var(--text-muted); }
 .panel dd { margin: 0; text-align: right; }
 .actions { display: flex; gap: var(--space-2); }
+.switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; margin-bottom: var(--space-3); border-radius: var(--radius-control); background: var(--bg); }
+.switch button { position: relative; display: grid; place-items: center; background: none; color: var(--text-muted); }
+.switch button[aria-pressed="true"] { background: var(--raised); color: var(--accent); }
+.switch .tip { position: absolute; top: calc(100% + 4px); z-index: 2; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--raised); color: var(--text); box-shadow: var(--shadow-float); white-space: nowrap; visibility: hidden; }
+.switch button:hover .tip, .switch button:focus-visible .tip { visibility: visible; }
+.fields { display: grid; gap: var(--space-3); margin-bottom: var(--space-3); }
+.fields label { display: grid; gap: var(--space-1); color: var(--text-muted); }
+.fields input, .fields select { height: var(--control); padding: 0 var(--space-3); border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--bg); color: var(--text); font: inherit; }
 [hidden] { display: none !important; }
 .rail .menu, #show-filters { display: none; }
 
@@ -203,15 +211,33 @@ aside.panel { padding: var(--space-3); border-left: 1px solid var(--line); backg
 
   <aside class="panel" id="panel" aria-label="Device detail">
     <div class="panel-head"><h1>Front camera</h1><button id="close" aria-label="Close detail">✕</button></div>
-    <span class="status ok"><i></i>Healthy</span>
-    <div class="video">16:9 video</div>
-    <dl>
-      <dt>Location</dt><dd>Garden</dd>
-      <dt>Address</dt><dd class="mono">192.0.2.11</dd>
-      <dt>Model</dt><dd>Outdoor camera</dd>
-      <dt>Uptime</dt><dd>12 d</dd>
-    </dl>
-    <div class="actions"><button>Restart</button><button class="danger">Remove</button></div>
+    <div class="switch" role="group" aria-label="Panel section"><button type="button" data-tab="overview" aria-label="Overview" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="tip" aria-hidden="true">Overview</span></button><button type="button" data-tab="stats" aria-label="Statistics" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="tip" aria-hidden="true">Statistics</span></button><button type="button" data-tab="settings" aria-label="Settings" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg><span class="tip" aria-hidden="true">Settings</span></button></div>
+    <div data-pane="overview">
+      <span class="status ok"><i></i>Healthy</span>
+      <div class="video">16:9 video</div>
+      <dl>
+        <dt>Location</dt><dd>Garden</dd>
+        <dt>Address</dt><dd class="mono">192.0.2.11</dd>
+        <dt>Model</dt><dd>Outdoor camera</dd>
+        <dt>Uptime</dt><dd>12 d</dd>
+      </dl>
+      <div class="actions"><button>Restart</button></div>
+    </div>
+    <div data-pane="stats" hidden>
+      <dl>
+        <dt>Packet loss</dt><dd>0.00 %</dd>
+        <dt>Latency</dt><dd>4 ms</dd>
+        <dt>Data today</dt><dd>38 GB</dd>
+        <dt>Restarts this week</dt><dd>0</dd>
+      </dl>
+    </div>
+    <div data-pane="settings" hidden>
+      <div class="fields">
+        <label>Name<input value="Front camera"></label>
+        <label>Location<select><option>Garden</option><option>Office</option><option>Workshop</option></select></label>
+      </div>
+      <div class="actions"><button class="primary">Save</button><button class="danger">Remove</button></div>
+    </div>
   </aside>
 </div>
 <script>
@@ -242,6 +268,9 @@ document.querySelectorAll('tbody tr').forEach((row) => {
     values[1].textContent = cells[3].textContent;
     values[2].textContent = cells[0].dataset.model;
     values[3].textContent = cells[6].textContent;
+    panel.querySelector('.fields input').value = cells[0].textContent;
+    panel.querySelector('.fields select').value = cells[2].textContent;
+    showTab('overview');
     panel.querySelector('.video').hidden = cells[0].dataset.model !== 'Outdoor camera';
     showPanel(true);
   };
@@ -261,6 +290,16 @@ search('find-device', 'tbody tr');
 document.getElementById('select-all').onclick = () => {
   document.querySelectorAll('#locations label:not([hidden]) input').forEach((input) => { input.checked = true; });
 };
+
+const showTab = (name) => {
+  document.querySelectorAll('.switch button').forEach((button) => {
+    button.setAttribute('aria-pressed', button.dataset.tab === name);
+  });
+  document.querySelectorAll('[data-pane]').forEach((pane) => { pane.hidden = pane.dataset.pane !== name; });
+};
+document.querySelectorAll('.switch button').forEach((button) => {
+  button.onclick = () => showTab(button.dataset.tab);
+});
 
 const toggle = (button, name) => {
   document.getElementById(button).onclick = (event) => {
